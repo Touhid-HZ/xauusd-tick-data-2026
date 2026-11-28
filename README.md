@@ -7,6 +7,9 @@
 > contains the complete 2025 calendar year — 71,403,972 ticks in 53 weekly files.
 > **Looking for 2024 data?** [Touhid-HZ/xauusd-tick-data-2024](https://github.com/Touhid-HZ/xauusd-tick-data-2024)
 > contains the complete 2024 calendar year — 56,217,145 ticks in 53 weekly files.
+> **Looking for 2023 data?** [Touhid-HZ/xauusd-tick-data-2023](https://github.com/Touhid-HZ/xauusd-tick-data-2023)
+> contains the complete 2023 calendar year — the March banking scare and the
+> December all-time-high run, in 53 weekly files.
 
 If you need high-resolution gold data for backtesting, quantitative research, machine learning, spread analysis or MetaTrader 5 — this repository gives you the whole year in convenient weekly CSV.gz files, no signup, no paid API, no scraping required.
 
@@ -247,6 +250,12 @@ Yes — weekly auto-updates keep appending data until the year (and beyond) is c
 
 **How was the data verified?**
 Row-by-row cross-validation against dukascopy-node plus a full integrity sweep of every file — see [Data quality](#data-quality--verification).
+
+## Related repositories
+
+- **[xauusd-tick-data-2023](https://github.com/Touhid-HZ/xauusd-tick-data-2023)** — the same dataset for 2023: complete and immutable.
+- **[xauusd-tick-data-2024](https://github.com/Touhid-HZ/xauusd-tick-data-2024)** — the same dataset for 2024 (56,217,145 ticks): gold's breakout year, complete and immutable.
+- **[xauusd-tick-data-2025](https://github.com/Touhid-HZ/xauusd-tick-data-2025)** — the same dataset for 2025 (71,403,972 ticks), complete and immutable.
 
 ## XAUUSD tick data — alternatives comparison
 
