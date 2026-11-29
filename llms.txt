@@ -36,3 +36,8 @@ df = pd.read_csv("data/tick/XAUUSD_2026_w01.csv.gz",
 - One holiday with zero ticks: 2026-04-03 (Good Friday). Jan 1 is thin.
 - License: MIT (packaging + code). Data belongs to its original source;
   provided as-is for research and education.
+
+- Companion repos (same schema, same pipeline, one per year):
+  https://github.com/Touhid-HZ/xauusd-tick-data-2023
+  https://github.com/Touhid-HZ/xauusd-tick-data-2024
+  https://github.com/Touhid-HZ/xauusd-tick-data-2025

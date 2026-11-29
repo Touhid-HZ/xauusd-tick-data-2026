@@ -280,6 +280,11 @@ Row-by-row cross-validation against dukascopy-node plus a full integrity sweep o
 - Nothing here is investment advice. Trading gold (XAUUSD) involves
   substantial risk.
 
+> ⭐ **Enjoying this dataset? Give this repository a star!**
+> Free, verified, tick-by-tick gold data takes hours to fetch, decode and validate —
+> and it's all here for nothing. One click from you helps other traders and
+> researchers discover it in GitHub search, and it keeps the series alive. Thank you!
+
 ## License
 
 Code, packaging and documentation: **[MIT](LICENSE)**.
