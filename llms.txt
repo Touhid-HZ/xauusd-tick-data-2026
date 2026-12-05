@@ -8,7 +8,7 @@
 - Source: Dukascopy Bank SA public data feed (datafeed.dukascopy.com),
   decoded with dukascopy-node + custom bi5 decoder (cross-validated
   11,708/11,708 rows identical against dukascopy-node output).
-- ~78.9 million ticks, 2026-01-01 through 2026-11-09 (UTC), auto-updated
+- ~90.4 million ticks, 2026-01-01 through 2026-12-04 (UTC), auto-updated
   weekly via GitHub Actions.
 
 ## Schema (all tick files, gzip CSV)

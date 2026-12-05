@@ -1,6 +1,6 @@
 # XAUUSD Tick Data 2026 — Free Gold Tick-by-Tick Historical Dataset (CSV)
 
-**Complete tick-by-tick historical data for spot gold (XAU/USD) for calendar year 2026** — **78,916,474 real ticks** with UTC millisecond timestamps, bid & ask prices and volumes, extracted from **Dukascopy Bank SA's public data feed**. Free to download, pandas-ready, backtesting-ready, and **auto-updated every week**.
+**Tick-by-tick historical data for spot gold (XAU/USD) for calendar year 2026** — **90,401,913 real ticks** with UTC millisecond timestamps, bid & ask prices and volumes, extracted from **Dukascopy Bank SA's public data feed**. Free to download, pandas-ready, backtesting-ready, and **auto-updated every week**.
 
 > **Looking for 2025 data?** The companion repository
 > **[Touhid-HZ/xauusd-tick-data-2025](https://github.com/Touhid-HZ/xauusd-tick-data-2025)**
@@ -23,10 +23,10 @@ If you need high-resolution gold data for backtesting, quantitative research, ma
 |---|---|
 | **Instrument** | XAUUSD — Spot Gold vs US Dollar (OTC) |
 | **Data type** | Tick-by-tick quotes (every price update, not bars) |
-| **Coverage** | 2026-01-01 → 2026-11-09 (UTC), weekly auto-updates continue |
-| **Total ticks** | 78,916,474 |
-| **Days with data** | 267 (222 weekdays + 45 Sundays) |
-| **Price range** | $3,870.25 – $5,598.26 per troy ounce |
+| **Coverage** | 2026-01-01 → 2026-12-05 (UTC), data through Dec 4 close · weekly auto-updates continue |
+| **Total ticks** | 90,401,913 |
+| **Days with data** | 289 (241 weekdays + 48 Sundays) |
+| **Price range** | $3,426.70 – $5,598.26 per troy ounce (year low set Nov 25) |
 | **Timestamps** | UTC (GMT), millisecond precision, sorted |
 | **Columns** | `timestamp, ask, bid, ask_volume, bid_volume` |
 | **Package size** | ~602 MB compressed (45 weekly `.csv.gz` files) |
@@ -162,8 +162,9 @@ Full guide: [scripts/metatrader/README.md](scripts/metatrader/README.md).
 | 2026-08 | 26 | 5,170,563 | 4,697.06 | 4,019.20 | 0.77 |
 | 2026-09 | 26 | 6,529,992 | 4,510.96 | 4,110.93 | 0.70 |
 | 2026-10 | 26 | 6,481,114 | 4,227.07 | 3,870.25 | 0.63 |
-| 2026-11 | 8 | 3,210,111 | 4,148.71 | 3,876.54 | 0.60 |
-| **Total** | **267** | **78,916,474** | **5,598.26** | **3,870.25** | — |
+| 2026-11 | 26 | 12,458,106 | 4,148.71 | 3,426.70 | 0.51 |
+| 2026-12 | 4 | 2,237,444 | 3,796.66 | 3,570.86 | 0.45 |
+| **Total** | **289** | **90,401,913** | **5,598.26** | **3,426.70** | — |
 
 Extra facts computed from the data:
 
@@ -181,7 +182,7 @@ Extra facts computed from the data:
   [dukascopy-node](https://github.com/LeoEichler/dukascopy-node) exporter —
   **11,708 / 11,708 rows identical** (timestamps, prices, volumes).
 - **Full-file integrity check** (`scripts/verify_data.py`): all 45 files,
-  all 78,916,474 rows — schema, monotonic timestamps, `ask ≥ bid`,
+  all 90,401,913 rows — schema, monotonic timestamps, `ask ≥ bid`,
   price bounds, non-negative volumes, row counts vs sidecars: **0 problems**.
 - **No gaps**: every weekday except the Good Friday holiday has ticks;
   Sundays resume at the regular ~22:00 UTC spot-gold open.
