@@ -5,7 +5,7 @@
  "date_from": "2026-11-05",
  "date_to_exclusive": "2026-11-12",
  "rows": 2674446,
- "compressed_bytes": 20239963,
+ "compressed_bytes": 21765569,
  "first_tick_utc": "2026-11-05 00:00:00.677",
  "last_tick_utc": "2026-11-11 23:59:59.374",
  "trading_days": 6,
@@ -91,6 +91,6 @@
    "avg_spread": 0.5473
   }
  ],
- "source": "Dukascopy Bank SA public data feed via dukascopy-node",
+ "source": "Dukascopy Bank SA public data feed (bi5, decoded)",
  "schema": "timestamp,ask,bid,ask_volume,bid_volume (UTC, ms)"
 }

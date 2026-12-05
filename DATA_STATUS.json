@@ -10,24 +10,24 @@
   "ask_volume": "float, millions of units (Dukascopy convention)",
   "bid_volume": "float, millions of units (Dukascopy convention)"
  },
- "generated_at_utc": "2026-11-30 12:52:56",
+ "generated_at_utc": "2026-12-05 06:26:25",
  "coverage": {
   "from": "2026-01-01",
-  "to_exclusive": "2026-11-12",
+  "to_exclusive": "2026-12-05",
   "first_tick_utc": "2026-01-01 23:00:00.596",
-  "last_tick_utc": "2026-11-11 23:59:59.374"
+  "last_tick_utc": "2026-12-04 21:59:59.060"
  },
  "totals": {
-  "ticks": 79860098,
-  "days_with_ticks": 269,
-  "weekdays_with_ticks": 224,
-  "sundays_with_ticks": 45,
-  "weekly_files": 45,
-  "compressed_bytes": 608822851,
-  "compressed_mb": 608.8
+  "ticks": 90401913,
+  "days_with_ticks": 289,
+  "weekdays_with_ticks": 241,
+  "sundays_with_ticks": 48,
+  "weekly_files": 49,
+  "compressed_bytes": 697971362,
+  "compressed_mb": 698.0
  },
  "price_range_usd_per_oz": {
-  "low": 3870.253,
+  "low": 3426.695,
   "high": 5598.26
  },
  "files": [
@@ -477,9 +477,49 @@
    "date_from": "2026-11-05",
    "date_to_exclusive": "2026-11-12",
    "rows": 2674446,
-   "compressed_bytes": 20239963,
+   "compressed_bytes": 21765569,
    "first_tick_utc": "2026-11-05 00:00:00.677",
    "last_tick_utc": "2026-11-11 23:59:59.374"
+  },
+  {
+   "file": "XAUUSD_2026_w46.csv.gz",
+   "week": 46,
+   "date_from": "2026-11-12",
+   "date_to_exclusive": "2026-11-19",
+   "rows": 2946657,
+   "compressed_bytes": 24694219,
+   "first_tick_utc": "2026-11-12 00:00:00.079",
+   "last_tick_utc": "2026-11-18 23:59:58.999"
+  },
+  {
+   "file": "XAUUSD_2026_w47.csv.gz",
+   "week": 47,
+   "date_from": "2026-11-19",
+   "date_to_exclusive": "2026-11-26",
+   "rows": 3784519,
+   "compressed_bytes": 31277077,
+   "first_tick_utc": "2026-11-19 00:00:00.058",
+   "last_tick_utc": "2026-11-25 23:59:59.989"
+  },
+  {
+   "file": "XAUUSD_2026_w48.csv.gz",
+   "week": 48,
+   "date_from": "2026-11-26",
+   "date_to_exclusive": "2026-12-03",
+   "rows": 2612426,
+   "compressed_bytes": 21652878,
+   "first_tick_utc": "2026-11-26 00:00:00.040",
+   "last_tick_utc": "2026-12-02 23:59:59.955"
+  },
+  {
+   "file": "XAUUSD_2026_w49.csv.gz",
+   "week": 49,
+   "date_from": "2026-12-03",
+   "date_to_exclusive": "2026-12-05",
+   "rows": 1198213,
+   "compressed_bytes": 9998731,
+   "first_tick_utc": "2026-12-03 00:00:00.006",
+   "last_tick_utc": "2026-12-04 21:59:59.060"
   }
  ],
  "daily_ohlcv": "data/daily/XAUUSD_2026_daily_ohlcv.csv",

@@ -1,0 +1,44 @@
+{
+ "file": "XAUUSD_2026_w49.csv.gz",
+ "instrument": "XAUUSD",
+ "week_index": 49,
+ "date_from": "2026-12-03",
+ "date_to_exclusive": "2026-12-05",
+ "rows": 1198213,
+ "compressed_bytes": 9998731,
+ "first_tick_utc": "2026-12-03 00:00:00.006",
+ "last_tick_utc": "2026-12-04 21:59:59.060",
+ "trading_days": 2,
+ "price_high": 3796.655,
+ "price_low": 3630.74,
+ "days": [
+  {
+   "date": "2026-12-03",
+   "ticks": 607986,
+   "first_tick": "2026-12-03 00:00:00.006",
+   "last_tick": "2026-12-03 23:59:59.939",
+   "open": 3642.165,
+   "high": 3778.079,
+   "low": 3637.81,
+   "close": 3728.38,
+   "ask_volume_m": 88.237391,
+   "bid_volume_m": 86.551894,
+   "avg_spread": 0.4491
+  },
+  {
+   "date": "2026-12-04",
+   "ticks": 590227,
+   "first_tick": "2026-12-04 00:00:00.091",
+   "last_tick": "2026-12-04 21:59:59.060",
+   "open": 3728.375,
+   "high": 3796.655,
+   "low": 3630.74,
+   "close": 3795.095,
+   "ask_volume_m": 91.983157,
+   "bid_volume_m": 89.469963,
+   "avg_spread": 0.4688
+  }
+ ],
+ "source": "Dukascopy Bank SA public data feed (bi5, decoded)",
+ "schema": "timestamp,ask,bid,ask_volume,bid_volume (UTC, ms)"
+}
