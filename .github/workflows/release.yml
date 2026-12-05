@@ -1,0 +1,59 @@
+name: Release snapshot
+
+# Manually triggered: builds the one-click full-year zip from the current
+# data and publishes it as a GitHub Release (replaces the previous snapshot).
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build one-click zip
+        run: |
+          python3 - <<'PY'
+          import json
+          cov = json.load(open("DATA_STATUS.json"))["coverage"]
+          a = cov["from"].replace("-", "")
+          b = (cov["to_exclusive"]).replace("-", "")
+          open("zip_range.txt", "w").write(f"XAUUSD_tick_data_{a}_{b}.zip")
+          PY
+          ZIP=$(cat zip_range.txt)
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+          zip -q -r "$ZIP" data DATA_STATUS.json data_dictionary.md README.md llms.txt CITATION.cff charts
+          ls -la "$ZIP"
+
+      - name: Delete previous snapshot release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v2026.snapshot --yes 2>/dev/null || true
+          git push origin :refs/tags/v2026.snapshot 2>/dev/null || true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LAST=$(python3 -c "import json; print(json.load(open('DATA_STATUS.json'))['coverage']['last_tick_utc'])")
+          gh release create v2026.snapshot \
+            --title "XAUUSD tick data 2026 — year-to-date (one-click zip)" \
+            --notes "Tick-by-tick XAUUSD data for calendar year 2026, 100% real market data from Dukascopy's public feed. This snapshot covers 2026-01-01 through the last completed trading day ($LAST) and is rebuilt after every weekly update. See the repository README for schema, statistics and usage. License: MIT (packaging); data originates from Dukascopy's public feed.
+
+          ---
+
+          **Part of the XAUUSD tick-data series** — one repository per year, identical schema, same Dukascopy pipeline:
+
+          - 2023 (complete): https://github.com/Touhid-HZ/xauusd-tick-data-2023
+          - 2024 (complete): https://github.com/Touhid-HZ/xauusd-tick-data-2024
+          - 2025 (complete): https://github.com/Touhid-HZ/xauusd-tick-data-2025
+          - 2026 (auto-updated): https://github.com/Touhid-HZ/xauusd-tick-data-2026
+
+          ⭐ If this dataset helped you, give the repository a star — it helps other traders and researchers find free, verified tick data. Thank you!" \
+            "$ZIP"
