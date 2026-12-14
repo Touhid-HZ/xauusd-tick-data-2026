@@ -10,7 +10,7 @@
   "ask_volume": "float, millions of units (Dukascopy convention)",
   "bid_volume": "float, millions of units (Dukascopy convention)"
  },
- "generated_at_utc": "2026-12-07 12:48:17",
+ "generated_at_utc": "2026-12-14 18:54:28",
  "coverage": {
   "from": "2026-01-01",
   "to_exclusive": "2026-12-05",
