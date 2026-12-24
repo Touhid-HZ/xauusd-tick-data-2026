@@ -40,10 +40,32 @@ jobs:
       - name: Verify data integrity
         run: python scripts/verify_data.py
 
+      - name: Refresh README/llms stats
+        run: python scripts/update_readme.py
+
       - name: Commit and push
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data DATA_STATUS.json charts
-          git commit -m "data: weekly refresh through $(date -u +%Y-%m-%d)" || echo "no changes"
+          if [ -f work/refresh_status.json ]; then
+            COV=$(python3 -c "import json;print(json.load(open('work/refresh_status.json'))['coverage_to'])")
+          else
+            COV=$(date -u +%Y-%m-%d)
+          fi
+          git add data DATA_STATUS.json charts README.md llms.txt
+          git commit -m "data: weekly refresh through ${COV}" || echo "no changes"
           git push
+
+      - name: Fail loudly if the refresh did not reach the target
+        run: |
+          test -f work/refresh_status.json || {
+            echo "work/refresh_status.json missing — update_data.py did not finish properly";
+            exit 1;
+          }
+          python3 - <<'EOF'
+          import json, sys
+          s = json.load(open("work/refresh_status.json"))
+          print(f"target={s['target_to']}  coverage={s['coverage_to']}  "
+                f"downloader_rc={s['downloader_rc']}")
+          sys.exit(0 if s["complete"] else 1)
+          EOF

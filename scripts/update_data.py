@@ -70,6 +70,27 @@ def main():
                                 os.path.join(TICK_DIR,
                                              name + ".meta.json"))
 
+    # Actual coverage after the refresh. A week's .meta.json is only written
+    # when that week downloaded completely, so the newest meta's exclusive
+    # end is the truth. Compare it with the target and leave a status file
+    # for the workflow: the run must FAIL loudly when the WAF (or anything
+    # else) blocked the refresh — a green run with no new data is worse
+    # than a red one.
+    metas_after = sorted(glob.glob(os.path.join(TICK_DIR, "*.meta.json")))
+    if not metas_after:
+        raise SystemExit("no week files after refresh — aborting")
+    coverage_to = json.load(open(metas_after[-1]))["date_to_exclusive"]
+    complete = coverage_to >= target_to
+    os.makedirs(os.path.join(REPO, "work"), exist_ok=True)
+    with open(os.path.join(REPO, "work", "refresh_status.json"), "w") as f:
+        json.dump({"target_to": target_to, "coverage_to": coverage_to,
+                   "complete": complete, "downloader_rc": rc}, f, indent=1)
+    print(f"refresh coverage: {coverage_to} (target {target_to}) — "
+          + ("COMPLETE" if complete else "INCOMPLETE"))
+    if not complete:
+        print("WARNING: refresh did not reach the target; the workflow "
+              "will be marked as failed so the gap is visible.")
+
     for step in ("build_daily_ohlcv.py", "make_chart.py"):
         r = subprocess.run([sys.executable, os.path.join(HERE, step)])
         if r.returncode != 0:
