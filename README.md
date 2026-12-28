@@ -1,6 +1,6 @@
 # XAUUSD Tick Data 2026 — Free Gold Tick-by-Tick Historical Dataset (CSV)
 
-**Tick-by-tick historical data for spot gold (XAU/USD) for calendar year 2026** — **96,728,267 real ticks** with UTC millisecond timestamps, bid & ask prices and volumes, extracted from **Dukascopy Bank SA's public data feed**. Free to download, pandas-ready, backtesting-ready, and **auto-updated every week**.
+**Tick-by-tick historical data for spot gold (XAU/USD) for calendar year 2026** — **97,015,475 real ticks** with UTC millisecond timestamps, bid & ask prices and volumes, extracted from **Dukascopy Bank SA's public data feed**. Free to download, pandas-ready, backtesting-ready, and **auto-updated every week**.
 
 > **Looking for 2025 data?** The companion repository
 > **[Touhid-HZ/xauusd-tick-data-2025](https://github.com/Touhid-HZ/xauusd-tick-data-2025)**
@@ -23,13 +23,13 @@ If you need high-resolution gold data for backtesting, quantitative research, ma
 |---|---|
 | **Instrument** | XAUUSD — Spot Gold vs US Dollar (OTC) |
 | **Data type** | Tick-by-tick quotes (every price update, not bars) |
-| **Coverage** | 2026-01-01 → 2026-12-24 (UTC), data through Dec 23 close · weekly auto-updates continue |
-| **Total ticks** | 96,728,267 |
-| **Days with data** | 305 (254 weekdays + 51 Sundays) |
+| **Coverage** | 2026-01-01 → 2026-12-28 (UTC), data through Dec 27 close · weekly auto-updates continue |
+| **Total ticks** | 97,015,475 |
+| **Days with data** | 307 (255 weekdays + 52 Sundays) |
 | **Price range** | $3,426.70 – $5,598.26 per troy ounce (year low set Nov 25) |
 | **Timestamps** | UTC (GMT), millisecond precision, sorted |
 | **Columns** | `timestamp, ask, bid, ask_volume, bid_volume` |
-| **Package size** | ~750 MB compressed (51 weekly `.csv.gz` files) |
+| **Package size** | ~752 MB compressed (52 weekly `.csv.gz` files) |
 | **Source** | Dukascopy Bank SA public data feed (bi5, decoded) |
 | **License** | MIT (code & packaging); see disclaimer below |
 | **Bonus** | Daily OHLCV file, per-week stats JSON, live `DATA_STATUS.json` |
@@ -60,7 +60,7 @@ xauusd-tick-data-2026/
 │   │   ├── XAUUSD_2026_w01.csv.gz   ← week 1: 2026-01-01 .. 2026-01-07
 │   │   ├── XAUUSD_2026_w02.csv.gz   ← week 2: 2026-01-08 .. 2026-01-14
 │   │   ├── ...                      ← one file per 7 days
-│   │   ├── XAUUSD_2026_w51.csv.gz   ← final (partial) week
+│   │   ├── XAUUSD_2026_w52.csv.gz   ← final (partial) week
 │   │   └── XAUUSD_2026_wNN.meta.json← per-week stats sidecars
 │   └── daily/
 │       └── XAUUSD_2026_daily_ohlcv.csv  ← daily OHLCV (mid price)
@@ -163,14 +163,14 @@ Full guide: [scripts/metatrader/README.md](scripts/metatrader/README.md).
 | 2026-09 | 26 | 6,529,992 | 4,510.95 | 4,110.93 | 0.70 |
 | 2026-10 | 26 | 6,481,114 | 4,227.07 | 3,870.25 | 0.63 |
 | 2026-11 | 26 | 12,458,106 | 4,148.71 | 3,426.70 | 0.55 |
-| 2026-12 | 20 | 8,563,798 | 3,854.24 | 3,567.99 | 0.51 |
-| **Total** | **305** | **96,728,267** | **5,598.26** | **3,426.70** | — |
+| 2026-12 | 22 | 8,851,006 | 3,854.24 | 3,567.99 | 0.52 |
+| **Total** | **307** | **97,015,475** | **5,598.26** | **3,426.70** | — |
 
 Extra facts computed from the data:
 
 - Busiest trading day: **2026-02-02 with 846,229 ticks**.
 - Busiest week: `w47` (Nov) with 3,784,519 ticks.
-- Average density: ~317,000 ticks per trading day (≈ 3.7 ticks per second, around the clock).
+- Average density: ~316,000 ticks per trading day (≈ 3.7 ticks per second, around the clock).
 - The only zero-tick weekday in range is **2026-04-03 (Good Friday)** — the
   gold market's official holiday. January 1 traded only late in the day.
 - Daily OHLCV aggregates: [data/daily/XAUUSD_2026_daily_ohlcv.csv](data/daily/XAUUSD_2026_daily_ohlcv.csv).
@@ -181,8 +181,8 @@ Extra facts computed from the data:
   decoded independently by this repo's decoder and by the popular
   [dukascopy-node](https://github.com/LeoEichler/dukascopy-node) exporter —
   **11,708 / 11,708 rows identical** (timestamps, prices, volumes).
-- **Full-file integrity check** (`scripts/verify_data.py`): all 51 files,
-  all 96,728,267 rows — schema, monotonic timestamps, `ask ≥ bid`,
+- **Full-file integrity check** (`scripts/verify_data.py`): all 52 files,
+  all 97,015,475 rows — schema, monotonic timestamps, `ask ≥ bid`,
   price bounds, non-negative volumes, row counts vs sidecars: **0 problems**.
 - **No gaps**: every weekday except the Good Friday holiday has ticks;
   Sundays resume at the regular spot-gold open (~22:00 UTC summer / 23:00 UTC winter).
@@ -238,7 +238,7 @@ See the quick start above (`resample("1min").ohlc()`) or `scripts/examples/load_
 Yes for MT5 — the included `ImportXAUUSDTicks.mq5` creates a custom symbol with real ticks (guide: `scripts/metatrader/README.md`). MT4 has no tick-import API; convert to bars instead.
 
 **How big is the download? Which file should I get?**
-Each weekly `.csv.gz` is 9–18 MB (~750 MB for the whole year so far). Grab only the weeks you need, or the full-year zip from the [Releases](../../releases) page.
+Each weekly `.csv.gz` is 9–18 MB (~752 MB for the whole year so far). Grab only the weeks you need, or the full-year zip from the [Releases](../../releases) page.
 
 **Why do some ticks share the same timestamp?**
 Genuine feed behaviour: several quote updates can land in the same millisecond. Nothing was deduplicated — raw feed is preserved.
